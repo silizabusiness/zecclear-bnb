@@ -98,14 +98,7 @@ const state: {
   statusBanner: '',
 };
 
-const LOGO_SVG = `
-<svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ZecClear Logo">
-  <rect width="40" height="40" rx="10" fill="#101218" stroke="#32384B" stroke-width="1.2"/>
-  <path d="M20 6L32 13V27L20 34L8 27V13L20 6Z" stroke="#F4B728" stroke-width="1.8" fill="rgba(244,183,40,0.08)"/>
-  <path d="M14 15H26L14 25H26" stroke="#F3F4F6" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/>
-  <circle cx="29" cy="11" r="2.5" fill="#10B981"/>
-</svg>
-`;
+const LOGO_SVG = `<img src="./logo.png" alt="ZecClear" width="40" height="40" style="border-radius:10px;border:1px solid #32384B;display:block" />`;
 
 function esc(s: string): string {
   return s
