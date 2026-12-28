@@ -2,6 +2,10 @@
 
 ![ZecClear](docs/profile/zecclear-banner.png)
 
+[![BNB Testnet](https://img.shields.io/badge/BNB_Testnet-Chain_97-f0b90b?style=flat-square)](https://testnet.bscscan.com/address/0x10cA8f83168B59E355dc691bBf72bABa97e0ce4e)
+[![Tests](https://img.shields.io/badge/tests-10%2F10_passing-f5c451?style=flat-square)](#quick-start--verification)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-38bdf8?style=flat-square)](https://silizabusiness.github.io/zecclear-bnb/)
+
 ![ZecClear live studio](docs/profile/zecclear-screen-1.png)
 
 ![ZecClear shielded invoice and ZIP-321 QR](docs/profile/zecclear-screen-2.png)
@@ -15,6 +19,8 @@ Built for the **BNB Privacy Hackathon — Shielded Labs × NoirWallet Track (`Br
 - **Live Contract (BNB Smart Chain Testnet, Chain ID 97):** [`0x10cA8f83168B59E355dc691bBf72bABa97e0ce4e`](https://testnet.bscscan.com/address/0x10cA8f83168B59E355dc691bBf72bABa97e0ce4e)
 - **Contract Verification:** **Sourcify `exact_match`** (creation + runtime bytecode, Match ID `#63974586`) — [Inspect on Sourcify](https://repo.sourcify.dev/97/0x10cA8f83168B59E355dc691bBf72bABa97e0ce4e/)
 - **Deploy Transaction:** [`0x5fa86aa9fb918f1042b6f70fa66307b7c314bd06b14961be5d85bbca574407f8`](https://testnet.bscscan.com/tx/0x5fa86aa9fb918f1042b6f70fa66307b7c314bd06b14961be5d85bbca574407f8)
+- **Demo Video (MP4):** [zecclear-demo.mp4 (GitHub Release v1.0.0)](https://github.com/silizabusiness/zecclear-bnb/releases/download/v1.0.0/zecclear-demo.mp4)
+- **Pitch Deck (PDF):** [`docs/profile/zecclear-pitch-deck.pdf`](docs/profile/zecclear-pitch-deck.pdf)
 
 ---
 
