@@ -1,0 +1,23 @@
+{
+  "name": "zecclear-bnb",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "ZecClear — Private Shielded-ZEC to BNB Smart Chain Payment & Selective-Disclosure Settlement Rail (Shielded Labs x NoirWallet Track)",
+  "scripts": {
+    "compile": "node scripts/compile.mjs",
+    "test": "node --experimental-strip-types --test test/zecclear.test.mjs",
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@noir-wallet/sdk": "2.2.1",
+    "qrcode": "^1.5.4",
+    "solc": "0.8.28",
+    "viem": "^2.45.0"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.5",
+    "typescript": "^5.8.0",
+    "vite": "^6.2.0"
+  }
+}

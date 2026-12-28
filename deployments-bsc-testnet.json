@@ -1,0 +1,73 @@
+{
+  "network": "BNB Smart Chain Testnet",
+  "chainId": 97,
+  "rpc": "https://data-seed-prebsc-1-s1.binance.org:8545",
+  "contractAddress": "0x10ca8f83168b59e355dc691bbf72baba97e0ce4e",
+  "deployer": "0x5B99Ad394FDCFbbB69692c8743fD3f16aa46A94D",
+  "deployedAt": "2026-12-28T00:54:35.271Z",
+  "txs": {
+    "deploy": "0x5fa86aa9fb918f1042b6f70fa66307b7c314bd06b14961be5d85bbca574407f8",
+    "createOrder": "0x5056f785f9c9a4549b8664287d6052c57e3835cc5e4b13f77f50618a4ba46614",
+    "claimPayment": "0x7abdf8f990c9bfed9c1d1a7fa8e399b1accd6fe83dc0f5698a34b5d8f68ff312"
+  },
+  "sampleOrder": {
+    "orderId": "0xe43039befb6014993f7c92885ea9541f604c4a68459937caf379607934e0269c",
+    "recipient": "0x000000000000000000000000000000000000dEaD",
+    "amountWei": "1000000000000",
+    "hashlock": "0xb7b924b9c6800144568b54a3dc6fead78e5fbe89c832dbde1bb9de3837ec2337",
+    "preimage": "0x66a580832d0f89243f528098c97a1accd6804602e9d847e80486764ee8cf15ab",
+    "invoiceCommitment": "0x79c1561a8f7d77039b278fc76ed945437e387fc8cc302563a181a57095bfaebb",
+    "zecTxHash": "0x6017440a7c2da5aae8d328bedf7a4856bae88655dda116ccd94f233b0274c88a",
+    "receiptRoot": "0x8bf2a8c2437fe8bb96dd7db8255b99cc9f3f3fef0f6c58e660fbe3e36143cd59",
+    "fields": [
+      {
+        "key": "invoiceId",
+        "value": "INV-ZECCLEAR-2026-001"
+      },
+      {
+        "key": "zecAmountZatoshis",
+        "value": "25000000"
+      },
+      {
+        "key": "bnbAmountWei",
+        "value": "1000000000000"
+      },
+      {
+        "key": "recipient",
+        "value": "0x000000000000000000000000000000000000dead"
+      },
+      {
+        "key": "zecTxHash",
+        "value": "0x6017440a7c2da5aae8d328bedf7a4856bae88655dda116ccd94f233b0274c88a"
+      },
+      {
+        "key": "fundingSource",
+        "value": "shielded"
+      },
+      {
+        "key": "memo",
+        "value": "ZecClear Shielded Settlement #001 (NoirWallet Sapling/Orchard)"
+      },
+      {
+        "key": "salt",
+        "value": "0xb931121cc05969a703f071aa1920f706c14846a0d464118c9a301bbf4ccbce8d"
+      }
+    ],
+    "leaves": [
+      "0x614b7c5191bb2490427ab0fdf3f98c3eb4f5cc683e1bfc880b121220f5b66a9d",
+      "0x5bb680d049ce6331f8218d53bbdb97439488c4f18d22e27c7d1c4b39e7892986",
+      "0x44e54f2ad9f20e1eb1e964415b045261d99d3c57ba6120b8c99dceeb6d84e7d6",
+      "0xf6a2e88d64fda338aeea186711f05af1fb99839778e04d43cce2f5ed3b63aaa2",
+      "0xe9bad4e952882d22600dcddc23da4fab4d1e59c0a54f29d07dca3d66b0fdd15b",
+      "0xfb6f608298e4b55dbcee9405f75c7c7f989dc53736e48f6181f55a2300482747",
+      "0x03b1a642a9b16e63f957780e3562a87a28ef794ac6646340cbdbda8ff4c1a53f",
+      "0x3a02e3254aa5b6124a5568355e4d292f6706f822b8bb96a53a390e034e374016"
+    ],
+    "sampleProofIndex0": [
+      "0x5bb680d049ce6331f8218d53bbdb97439488c4f18d22e27c7d1c4b39e7892986",
+      "0xa3e269083263af2f8ad5ba0cb4de95bcce0976e1ce8a6438d87c0debe671d331",
+      "0xc976a5368a53f6250ecbe6a5d215683e50f986a43a139a74d6c0fbf036243a24"
+    ],
+    "verifiedOnChain": false
+  }
+}

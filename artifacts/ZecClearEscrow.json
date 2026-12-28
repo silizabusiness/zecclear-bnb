@@ -1,0 +1,510 @@
+{
+  "contractName": "ZecClearEscrow",
+  "compilerVersion": "0.8.28+commit.7893614a.Emscripten.clang",
+  "abi": [
+    {
+      "inputs": [],
+      "name": "BatchValueMismatch",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidAmount",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidHashlock",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidPreimage",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidReceiptRoot",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidRecipient",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidRelayerFee",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidTimelock",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "OrderAlreadyExists",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "OrderNotOpen",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ReentrantCall",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "TimelockNotExpired",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "TransferFailed",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "UnauthorizedRefund",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "orderId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "recipient",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "relayer",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "netPayout",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "relayerFee",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "preimage",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "zecTxHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "receiptRoot",
+          "type": "bytes32"
+        }
+      ],
+      "name": "OrderClaimed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "orderId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "maker",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "recipient",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "hashlock",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "invoiceCommitment",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "timelock",
+          "type": "uint64"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "maxRelayerFee",
+          "type": "uint256"
+        }
+      ],
+      "name": "OrderCreated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "orderId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "maker",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "OrderRefunded",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "orderId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "preimage",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "zecTxHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "receiptRoot",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint256",
+          "name": "relayerFee",
+          "type": "uint256"
+        }
+      ],
+      "name": "claimPayment",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "orderId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "address payable",
+              "name": "recipient",
+              "type": "address"
+            },
+            {
+              "internalType": "uint128",
+              "name": "amount",
+              "type": "uint128"
+            },
+            {
+              "internalType": "uint128",
+              "name": "maxRelayerFee",
+              "type": "uint128"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "hashlock",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "invoiceCommitment",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "timelock",
+              "type": "uint64"
+            }
+          ],
+          "internalType": "struct ZecClearEscrow.BatchOrderInput[]",
+          "name": "items",
+          "type": "tuple[]"
+        }
+      ],
+      "name": "createBatchOrders",
+      "outputs": [],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "orderId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address payable",
+          "name": "recipient",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "hashlock",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "invoiceCommitment",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint64",
+          "name": "timelock",
+          "type": "uint64"
+        },
+        {
+          "internalType": "uint128",
+          "name": "maxRelayerFee",
+          "type": "uint128"
+        }
+      ],
+      "name": "createOrder",
+      "outputs": [],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "orders",
+      "outputs": [
+        {
+          "internalType": "address payable",
+          "name": "maker",
+          "type": "address"
+        },
+        {
+          "internalType": "address payable",
+          "name": "recipient",
+          "type": "address"
+        },
+        {
+          "internalType": "uint128",
+          "name": "amount",
+          "type": "uint128"
+        },
+        {
+          "internalType": "uint128",
+          "name": "maxRelayerFee",
+          "type": "uint128"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "hashlock",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "invoiceCommitment",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint64",
+          "name": "timelock",
+          "type": "uint64"
+        },
+        {
+          "internalType": "uint64",
+          "name": "settledAt",
+          "type": "uint64"
+        },
+        {
+          "internalType": "enum ZecClearEscrow.OrderStatus",
+          "name": "status",
+          "type": "uint8"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "zecTxHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "receiptRoot",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "orderId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "refundOrder",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "totalOrders",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "totalSettledOrders",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "totalSettledVolumeWei",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "orderId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "leaf",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32[]",
+          "name": "proof",
+          "type": "bytes32[]"
+        }
+      ],
+      "name": "verifyReceiptLeaf",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x60806040526001600055348015601457600080fd5b50611053806100246000396000f3fe6080604052600436106100865760003560e01c8063857703e211610059578063857703e2146100ff5780638b00dfc51461011f5780638bcd140f1461014f5780639c3f1e9014610165578063e230f3ae1461021a57600080fd5b8063116a1d9a1461008b5780631d834409146100ad5780633d7f37f9146100d6578063450150f3146100ec575b600080fd5b34801561009757600080fd5b506100ab6100a6366004610c79565b61022d565b005b3480156100b957600080fd5b506100c360015481565b6040519081526020015b60405180910390f35b3480156100e257600080fd5b506100c360035481565b6100ab6100fa366004610c92565b6103e6565b34801561010b57600080fd5b506100ab61011a366004610d07565b6104db565b34801561012b57600080fd5b5061013f61013a366004610d42565b610854565b60405190151581526020016100cd565b34801561015b57600080fd5b506100c360025481565b34801561017157600080fd5b50610203610180366004610c79565b6004602081905260009182526040909120805460018201546002830154600384015494840154600585015460068601546007909601546001600160a01b039586169795909416956001600160801b0380851696600160801b958690049091169590946001600160401b0380851694600160401b81049091169391900460ff16918b565b6040516100cd9b9a99989796959493929190610dfe565b6100ab610228366004610ec6565b61093f565b600054600114610250576040516306fda65d60e31b815260040160405180910390fd5b6002600090815581815260046020526040902060016005820154600160801b900460ff16600381111561028557610285610dc6565b146102a35760405163206931ef60e01b815260040160405180910390fd5b60058101546001600160401b03164210156102d15760405163621e25c360e01b815260040160405180910390fd5b80546001600160a01b031633146102fb576040516327ec498360e01b815260040160405180910390fd5b6002810154815460058301805460ff60801b1916600360801b1790556040516001600160801b03909216808352916001600160a01b0390911690819085907f5573a774401f48f00a6daf92475b23c21e67cb0de431cf3d63cd0558188d155c9060200160405180910390a36000816001600160a01b03168360405160006040518083038185875af1925050503d80600081146103b3576040519150601f19603f3d011682016040523d82523d6000602084013e6103b8565b606091505b50509050806103da576040516312171d8360e31b815260040160405180910390fd5b50506001600055505050565b6000818082036104095760405163162908e360e11b815260040160405180910390fd5b60005b818110156104b4573685858381811061042757610427610f25565b905060e0020190508060400160208101906104429190610f3b565b610455906001600160801b031685610f73565b93506104ab813561046c6040840160208501610f8c565b61047c6060850160408601610f3b565b61048c6080860160608701610f3b565b608086013560a08701356104a660e0890160c08a01610fa7565b610956565b5060010161040c565b503482146104d5576040516312ff368960e01b815260040160405180910390fd5b50505050565b6000546001146104fe576040516306fda65d60e31b815260040160405180910390fd5b6002600090815585815260046020526040902060016005820154600160801b900460ff16600381111561053357610533610dc6565b146105515760405163206931ef60e01b815260040160405180910390fd5b806003015460028660405160200161056b91815260200190565b60408051601f198184030181529082905261058591610fc2565b602060405180830381855afa1580156105a2573d6000803e3d6000fd5b5050506040513d601f19601f820116820180604052508101906105c59190610ff1565b146105e357604051630cb4548160e11b815260040160405180910390fd5b826106015760405163fac2924560e01b815260040160405180910390fd5b6002810154600160801b90046001600160801b0316821180610630575060028101546001600160801b03168210155b1561064e576040516322fb793d60e11b815260040160405180910390fd5b600281015460009061066a9084906001600160801b031661100a565b6001838101546005850180546001600160401b034216600160401b0270ffffffffffffffffff00000000000000001990911617600160811b1790556006850188905560078501879055600280549394506001600160a01b03909116926000906106d4908490610f73565b90915550506002830154600380546001600160801b03909216916000906106fc908490610f73565b90915550506040805183815260208101869052908101889052606081018790526080810186905233906001600160a01b038316908a907fcc9eb5f6aaae07829cefa69051efb2758ec10875980e3b2d816a14efdc0f934a9060a00160405180910390a46000816001600160a01b03168360405160006040518083038185875af1925050503d80600081146107ac576040519150601f19603f3d011682016040523d82523d6000602084013e6107b1565b606091505b50509050806107d3576040516312171d8360e31b815260040160405180910390fd5b841561084457604051600090339087908381818185875af1925050503d806000811461081b576040519150601f19603f3d011682016040523d82523d6000602084013e610820565b606091505b5050905080610842576040516312171d8360e31b815260040160405180910390fd5b505b5050600160005550505050505050565b600084815260046020526040812060026005820154600160801b900460ff16600381111561088457610884610dc6565b14610893576000915050610937565b848360005b8181101561092b5760008787838181106108b4576108b4610f25565b9050602002013590508084116108f5576040805160208101869052908101829052606001604051602081830303815290604052805190602001209350610922565b60408051602081018390529081018590526060016040516020818303038152906040528051906020012093505b50600101610898565b50506007909101541490505b949350505050565b61094e86863484888888610956565b505050505050565b60008088815260046020526040902060050154600160801b900460ff16600381111561098457610984610dc6565b146109a25760405163966753c560e01b815260040160405180910390fd5b6001600160a01b0386166109c957604051634e46966960e11b815260040160405180910390fd5b846001600160801b03166000036109f35760405163162908e360e11b815260040160405180910390fd5b82610a1157604051632e0755ab60e01b815260040160405180910390fd5b42816001600160401b031611610a3a57604051637c68874160e11b815260040160405180910390fd5b846001600160801b0316846001600160801b031610610a6c576040516322fb793d60e11b815260040160405180910390fd5b60408051610160810182523381526001600160a01b03881660208201526001600160801b038088169282019290925290851660608201526080810184905260a081018390526001600160401b03821660c0820152600060e08201526101008101600181526000602080830182905260409283018290528a8252600480825291839020845181546001600160a01b03199081166001600160a01b03928316178355928601516001830180549094169116179091559183015160608401516001600160801b03918216600160801b929091168202176002840155608084015160038085019190915560a08501519284019290925560c084015160058401805460e08701516001600160401b039384166fffffffffffffffffffffffffffffffff1990921691909117600160401b93909116929092029190911780825561010086015193919260ff60801b19909116918490811115610bca57610bca610dc6565b0217905550610120820151816006015561014082015181600701559050506001806000828254610bfa9190610f73565b9091555050604080516001600160801b038088168252602082018690529181018490526001600160401b038316606082015290851660808201526001600160a01b03871690339089907f5773e4e873b70a79787f60236add9112f1021f3852ab59a58a9c024cf8bd72009060a00160405180910390a450505050505050565b600060208284031215610c8b57600080fd5b5035919050565b60008060208385031215610ca557600080fd5b82356001600160401b03811115610cbb57600080fd5b8301601f81018513610ccc57600080fd5b80356001600160401b03811115610ce257600080fd5b85602060e083028401011115610cf757600080fd5b6020919091019590945092505050565b600080600080600060a08688031215610d1f57600080fd5b505083359560208501359550604085013594606081013594506080013592509050565b60008060008060608587031215610d5857600080fd5b843593506020850135925060408501356001600160401b03811115610d7c57600080fd5b8501601f81018713610d8d57600080fd5b80356001600160401b03811115610da357600080fd5b8760208260051b8401011115610db857600080fd5b949793965060200194505050565b634e487b7160e01b600052602160045260246000fd5b60048110610dfa57634e487b7160e01b600052602160045260246000fd5b9052565b6001600160a01b038c811682528b1660208201526001600160801b038a81166040830152891660608201526080810188905260a081018790526001600160401b0386811660c0830152851660e08201526101608101610e61610100830186610ddc565b61012082019390935261014001529998505050505050505050565b80356001600160a01b0381168114610e9357600080fd5b919050565b80356001600160401b0381168114610e9357600080fd5b80356001600160801b0381168114610e9357600080fd5b60008060008060008060c08789031215610edf57600080fd5b86359550610eef60208801610e7c565b94506040870135935060608701359250610f0b60808801610e98565b9150610f1960a08801610eaf565b90509295509295509295565b634e487b7160e01b600052603260045260246000fd5b600060208284031215610f4d57600080fd5b610f5682610eaf565b9392505050565b634e487b7160e01b600052601160045260246000fd5b80820180821115610f8657610f86610f5d565b92915050565b600060208284031215610f9e57600080fd5b610f5682610e7c565b600060208284031215610fb957600080fd5b610f5682610e98565b6000825160005b81811015610fe35760208186018101518583015201610fc9565b506000920191825250919050565b60006020828403121561100357600080fd5b5051919050565b81810381811115610f8657610f86610f5d56fea2646970667358221220e4d3f1d1214452ab39e4568ce9bfe877a191beb0ecc1faa05955201cca5cf5f264736f6c634300081c0033",
+  "deployedBytecode": "0x6080604052600436106100865760003560e01c8063857703e211610059578063857703e2146100ff5780638b00dfc51461011f5780638bcd140f1461014f5780639c3f1e9014610165578063e230f3ae1461021a57600080fd5b8063116a1d9a1461008b5780631d834409146100ad5780633d7f37f9146100d6578063450150f3146100ec575b600080fd5b34801561009757600080fd5b506100ab6100a6366004610c79565b61022d565b005b3480156100b957600080fd5b506100c360015481565b6040519081526020015b60405180910390f35b3480156100e257600080fd5b506100c360035481565b6100ab6100fa366004610c92565b6103e6565b34801561010b57600080fd5b506100ab61011a366004610d07565b6104db565b34801561012b57600080fd5b5061013f61013a366004610d42565b610854565b60405190151581526020016100cd565b34801561015b57600080fd5b506100c360025481565b34801561017157600080fd5b50610203610180366004610c79565b6004602081905260009182526040909120805460018201546002830154600384015494840154600585015460068601546007909601546001600160a01b039586169795909416956001600160801b0380851696600160801b958690049091169590946001600160401b0380851694600160401b81049091169391900460ff16918b565b6040516100cd9b9a99989796959493929190610dfe565b6100ab610228366004610ec6565b61093f565b600054600114610250576040516306fda65d60e31b815260040160405180910390fd5b6002600090815581815260046020526040902060016005820154600160801b900460ff16600381111561028557610285610dc6565b146102a35760405163206931ef60e01b815260040160405180910390fd5b60058101546001600160401b03164210156102d15760405163621e25c360e01b815260040160405180910390fd5b80546001600160a01b031633146102fb576040516327ec498360e01b815260040160405180910390fd5b6002810154815460058301805460ff60801b1916600360801b1790556040516001600160801b03909216808352916001600160a01b0390911690819085907f5573a774401f48f00a6daf92475b23c21e67cb0de431cf3d63cd0558188d155c9060200160405180910390a36000816001600160a01b03168360405160006040518083038185875af1925050503d80600081146103b3576040519150601f19603f3d011682016040523d82523d6000602084013e6103b8565b606091505b50509050806103da576040516312171d8360e31b815260040160405180910390fd5b50506001600055505050565b6000818082036104095760405163162908e360e11b815260040160405180910390fd5b60005b818110156104b4573685858381811061042757610427610f25565b905060e0020190508060400160208101906104429190610f3b565b610455906001600160801b031685610f73565b93506104ab813561046c6040840160208501610f8c565b61047c6060850160408601610f3b565b61048c6080860160608701610f3b565b608086013560a08701356104a660e0890160c08a01610fa7565b610956565b5060010161040c565b503482146104d5576040516312ff368960e01b815260040160405180910390fd5b50505050565b6000546001146104fe576040516306fda65d60e31b815260040160405180910390fd5b6002600090815585815260046020526040902060016005820154600160801b900460ff16600381111561053357610533610dc6565b146105515760405163206931ef60e01b815260040160405180910390fd5b806003015460028660405160200161056b91815260200190565b60408051601f198184030181529082905261058591610fc2565b602060405180830381855afa1580156105a2573d6000803e3d6000fd5b5050506040513d601f19601f820116820180604052508101906105c59190610ff1565b146105e357604051630cb4548160e11b815260040160405180910390fd5b826106015760405163fac2924560e01b815260040160405180910390fd5b6002810154600160801b90046001600160801b0316821180610630575060028101546001600160801b03168210155b1561064e576040516322fb793d60e11b815260040160405180910390fd5b600281015460009061066a9084906001600160801b031661100a565b6001838101546005850180546001600160401b034216600160401b0270ffffffffffffffffff00000000000000001990911617600160811b1790556006850188905560078501879055600280549394506001600160a01b03909116926000906106d4908490610f73565b90915550506002830154600380546001600160801b03909216916000906106fc908490610f73565b90915550506040805183815260208101869052908101889052606081018790526080810186905233906001600160a01b038316908a907fcc9eb5f6aaae07829cefa69051efb2758ec10875980e3b2d816a14efdc0f934a9060a00160405180910390a46000816001600160a01b03168360405160006040518083038185875af1925050503d80600081146107ac576040519150601f19603f3d011682016040523d82523d6000602084013e6107b1565b606091505b50509050806107d3576040516312171d8360e31b815260040160405180910390fd5b841561084457604051600090339087908381818185875af1925050503d806000811461081b576040519150601f19603f3d011682016040523d82523d6000602084013e610820565b606091505b5050905080610842576040516312171d8360e31b815260040160405180910390fd5b505b5050600160005550505050505050565b600084815260046020526040812060026005820154600160801b900460ff16600381111561088457610884610dc6565b14610893576000915050610937565b848360005b8181101561092b5760008787838181106108b4576108b4610f25565b9050602002013590508084116108f5576040805160208101869052908101829052606001604051602081830303815290604052805190602001209350610922565b60408051602081018390529081018590526060016040516020818303038152906040528051906020012093505b50600101610898565b50506007909101541490505b949350505050565b61094e86863484888888610956565b505050505050565b60008088815260046020526040902060050154600160801b900460ff16600381111561098457610984610dc6565b146109a25760405163966753c560e01b815260040160405180910390fd5b6001600160a01b0386166109c957604051634e46966960e11b815260040160405180910390fd5b846001600160801b03166000036109f35760405163162908e360e11b815260040160405180910390fd5b82610a1157604051632e0755ab60e01b815260040160405180910390fd5b42816001600160401b031611610a3a57604051637c68874160e11b815260040160405180910390fd5b846001600160801b0316846001600160801b031610610a6c576040516322fb793d60e11b815260040160405180910390fd5b60408051610160810182523381526001600160a01b03881660208201526001600160801b038088169282019290925290851660608201526080810184905260a081018390526001600160401b03821660c0820152600060e08201526101008101600181526000602080830182905260409283018290528a8252600480825291839020845181546001600160a01b03199081166001600160a01b03928316178355928601516001830180549094169116179091559183015160608401516001600160801b03918216600160801b929091168202176002840155608084015160038085019190915560a08501519284019290925560c084015160058401805460e08701516001600160401b039384166fffffffffffffffffffffffffffffffff1990921691909117600160401b93909116929092029190911780825561010086015193919260ff60801b19909116918490811115610bca57610bca610dc6565b0217905550610120820151816006015561014082015181600701559050506001806000828254610bfa9190610f73565b9091555050604080516001600160801b038088168252602082018690529181018490526001600160401b038316606082015290851660808201526001600160a01b03871690339089907f5773e4e873b70a79787f60236add9112f1021f3852ab59a58a9c024cf8bd72009060a00160405180910390a450505050505050565b600060208284031215610c8b57600080fd5b5035919050565b60008060208385031215610ca557600080fd5b82356001600160401b03811115610cbb57600080fd5b8301601f81018513610ccc57600080fd5b80356001600160401b03811115610ce257600080fd5b85602060e083028401011115610cf757600080fd5b6020919091019590945092505050565b600080600080600060a08688031215610d1f57600080fd5b505083359560208501359550604085013594606081013594506080013592509050565b60008060008060608587031215610d5857600080fd5b843593506020850135925060408501356001600160401b03811115610d7c57600080fd5b8501601f81018713610d8d57600080fd5b80356001600160401b03811115610da357600080fd5b8760208260051b8401011115610db857600080fd5b949793965060200194505050565b634e487b7160e01b600052602160045260246000fd5b60048110610dfa57634e487b7160e01b600052602160045260246000fd5b9052565b6001600160a01b038c811682528b1660208201526001600160801b038a81166040830152891660608201526080810188905260a081018790526001600160401b0386811660c0830152851660e08201526101608101610e61610100830186610ddc565b61012082019390935261014001529998505050505050505050565b80356001600160a01b0381168114610e9357600080fd5b919050565b80356001600160401b0381168114610e9357600080fd5b80356001600160801b0381168114610e9357600080fd5b60008060008060008060c08789031215610edf57600080fd5b86359550610eef60208801610e7c565b94506040870135935060608701359250610f0b60808801610e98565b9150610f1960a08801610eaf565b90509295509295509295565b634e487b7160e01b600052603260045260246000fd5b600060208284031215610f4d57600080fd5b610f5682610eaf565b9392505050565b634e487b7160e01b600052601160045260246000fd5b80820180821115610f8657610f86610f5d565b92915050565b600060208284031215610f9e57600080fd5b610f5682610e7c565b600060208284031215610fb957600080fd5b610f5682610e98565b6000825160005b81811015610fe35760208186018101518583015201610fc9565b506000920191825250919050565b60006020828403121561100357600080fd5b5051919050565b81810381811115610f8657610f86610f5d56fea2646970667358221220e4d3f1d1214452ab39e4568ce9bfe877a191beb0ecc1faa05955201cca5cf5f264736f6c634300081c0033",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.28+commit.7893614a\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[],\"name\":\"BatchValueMismatch\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidAmount\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidHashlock\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidPreimage\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidReceiptRoot\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidRecipient\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidRelayerFee\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidTimelock\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"OrderAlreadyExists\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"OrderNotOpen\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ReentrantCall\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"TimelockNotExpired\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"TransferFailed\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"UnauthorizedRefund\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"orderId\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"relayer\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"netPayout\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"relayerFee\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"bytes32\",\"name\":\"preimage\",\"type\":\"bytes32\"},{\"indexed\":false,\"internalType\":\"bytes32\",\"name\":\"zecTxHash\",\"type\":\"bytes32\"},{\"indexed\":false,\"internalType\":\"bytes32\",\"name\":\"receiptRoot\",\"type\":\"bytes32\"}],\"name\":\"OrderClaimed\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"orderId\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"maker\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"bytes32\",\"name\":\"hashlock\",\"type\":\"bytes32\"},{\"indexed\":false,\"internalType\":\"bytes32\",\"name\":\"invoiceCommitment\",\"type\":\"bytes32\"},{\"indexed\":false,\"internalType\":\"uint64\",\"name\":\"timelock\",\"type\":\"uint64\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"maxRelayerFee\",\"type\":\"uint256\"}],\"name\":\"OrderCreated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"orderId\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"maker\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"OrderRefunded\",\"type\":\"event\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"orderId\",\"type\":\"bytes32\"},{\"internalType\":\"bytes32\",\"name\":\"preimage\",\"type\":\"bytes32\"},{\"internalType\":\"bytes32\",\"name\":\"zecTxHash\",\"type\":\"bytes32\"},{\"internalType\":\"bytes32\",\"name\":\"receiptRoot\",\"type\":\"bytes32\"},{\"internalType\":\"uint256\",\"name\":\"relayerFee\",\"type\":\"uint256\"}],\"name\":\"claimPayment\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"components\":[{\"internalType\":\"bytes32\",\"name\":\"orderId\",\"type\":\"bytes32\"},{\"internalType\":\"address payable\",\"name\":\"recipient\",\"type\":\"address\"},{\"internalType\":\"uint128\",\"name\":\"amount\",\"type\":\"uint128\"},{\"internalType\":\"uint128\",\"name\":\"maxRelayerFee\",\"type\":\"uint128\"},{\"internalType\":\"bytes32\",\"name\":\"hashlock\",\"type\":\"bytes32\"},{\"internalType\":\"bytes32\",\"name\":\"invoiceCommitment\",\"type\":\"bytes32\"},{\"internalType\":\"uint64\",\"name\":\"timelock\",\"type\":\"uint64\"}],\"internalType\":\"struct ZecClearEscrow.BatchOrderInput[]\",\"name\":\"items\",\"type\":\"tuple[]\"}],\"name\":\"createBatchOrders\",\"outputs\":[],\"stateMutability\":\"payable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"orderId\",\"type\":\"bytes32\"},{\"internalType\":\"address payable\",\"name\":\"recipient\",\"type\":\"address\"},{\"internalType\":\"bytes32\",\"name\":\"hashlock\",\"type\":\"bytes32\"},{\"internalType\":\"bytes32\",\"name\":\"invoiceCommitment\",\"type\":\"bytes32\"},{\"internalType\":\"uint64\",\"name\":\"timelock\",\"type\":\"uint64\"},{\"internalType\":\"uint128\",\"name\":\"maxRelayerFee\",\"type\":\"uint128\"}],\"name\":\"createOrder\",\"outputs\":[],\"stateMutability\":\"payable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"name\":\"orders\",\"outputs\":[{\"internalType\":\"address payable\",\"name\":\"maker\",\"type\":\"address\"},{\"internalType\":\"address payable\",\"name\":\"recipient\",\"type\":\"address\"},{\"internalType\":\"uint128\",\"name\":\"amount\",\"type\":\"uint128\"},{\"internalType\":\"uint128\",\"name\":\"maxRelayerFee\",\"type\":\"uint128\"},{\"internalType\":\"bytes32\",\"name\":\"hashlock\",\"type\":\"bytes32\"},{\"internalType\":\"bytes32\",\"name\":\"invoiceCommitment\",\"type\":\"bytes32\"},{\"internalType\":\"uint64\",\"name\":\"timelock\",\"type\":\"uint64\"},{\"internalType\":\"uint64\",\"name\":\"settledAt\",\"type\":\"uint64\"},{\"internalType\":\"enum ZecClearEscrow.OrderStatus\",\"name\":\"status\",\"type\":\"uint8\"},{\"internalType\":\"bytes32\",\"name\":\"zecTxHash\",\"type\":\"bytes32\"},{\"internalType\":\"bytes32\",\"name\":\"receiptRoot\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"orderId\",\"type\":\"bytes32\"}],\"name\":\"refundOrder\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"totalOrders\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"totalSettledOrders\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"totalSettledVolumeWei\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"orderId\",\"type\":\"bytes32\"},{\"internalType\":\"bytes32\",\"name\":\"leaf\",\"type\":\"bytes32\"},{\"internalType\":\"bytes32[]\",\"name\":\"proof\",\"type\":\"bytes32[]\"}],\"name\":\"verifyReceiptLeaf\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"details\":\"Built for the BNB Privacy Hackathon \\u2014 Shielded Labs x NoirWallet Track.      - Uses EVM SHA-256 precompile (0x02) matching Zcash OP_SHA256 hashlocks.      - Never stores plaintext invoice ID, merchant name, memo, or ZEC amount on-chain; binds only invoiceCommitment.      - Supports gasless relayer payouts to fresh 0-nonce BNB recipient wallets with bounded relayerFee.      - Anchors a Merkle receiptRoot on settlement so recipients/auditors can verify selective-disclosure receipts on-chain.\",\"kind\":\"dev\",\"methods\":{\"claimPayment(bytes32,bytes32,bytes32,bytes32,uint256)\":{\"details\":\"Callable by anyone (recipient or gasless relayer). Enables 0-nonce fresh BNB wallet payouts.\"},\"verifyReceiptLeaf(bytes32,bytes32,bytes32[])\":{\"details\":\"Enables selective disclosure of individual invoice/receipt fields to merchants or auditors without revealing hidden fields.\"}},\"title\":\"ZecClearEscrow\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{\"claimPayment(bytes32,bytes32,bytes32,bytes32,uint256)\":{\"notice\":\"Claim an open order by revealing the 32-byte SHA-256 preimage and anchoring the selective-disclosure receiptRoot.\"},\"createBatchOrders((bytes32,address,uint128,uint128,bytes32,bytes32,uint64)[])\":{\"notice\":\"Lock multiple BNB payment orders atomically (shielded payroll / multi-merchant batch).\"},\"createOrder(bytes32,address,bytes32,bytes32,uint64,uint128)\":{\"notice\":\"Lock native BNB in an atomic SHA-256 HTLC payment order.\"},\"refundOrder(bytes32)\":{\"notice\":\"Trustless refund to maker after timelock expiry if the ZEC leg was never settled.\"},\"verifyReceiptLeaf(bytes32,bytes32,bytes32[])\":{\"notice\":\"Verify a sorted-pair Keccak256 Merkle inclusion proof against a settled order's anchored receiptRoot.\"}},\"notice\":\"Shielded ZEC -> BNB Smart Chain atomic SHA-256 HTLC payment & selective-disclosure settlement rail.\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"ZecClearEscrow.sol\":\"ZecClearEscrow\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\"},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"ZecClearEscrow.sol\":{\"keccak256\":\"0x162b618e813f74e5aedb01f56b4c867c9b1000f3a314f876165af42a2e242c14\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://43543b8b6370a1bb1952ddf6f113d6e468119e4a1b714df559c6a6b9ef9cb49d\",\"dweb:/ipfs/QmR8LLVpCfn4fzMTBbvW4hQSTyGgiTqfWjApD1cE5dDZC2\"]}},\"version\":1}",
+  "standardJsonInput": {
+    "language": "Solidity",
+    "sources": {
+      "ZecClearEscrow.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.24;\n\n/**\n * @title ZecClearEscrow\n * @notice Shielded ZEC -> BNB Smart Chain atomic SHA-256 HTLC payment & selective-disclosure settlement rail.\n * @dev Built for the BNB Privacy Hackathon — Shielded Labs x NoirWallet Track.\n *      - Uses EVM SHA-256 precompile (0x02) matching Zcash OP_SHA256 hashlocks.\n *      - Never stores plaintext invoice ID, merchant name, memo, or ZEC amount on-chain; binds only invoiceCommitment.\n *      - Supports gasless relayer payouts to fresh 0-nonce BNB recipient wallets with bounded relayerFee.\n *      - Anchors a Merkle receiptRoot on settlement so recipients/auditors can verify selective-disclosure receipts on-chain.\n */\ncontract ZecClearEscrow {\n    enum OrderStatus {\n        NONE,\n        OPEN,\n        CLAIMED,\n        REFUNDED\n    }\n\n    struct Order {\n        address payable maker;\n        address payable recipient;\n        uint128 amount;\n        uint128 maxRelayerFee;\n        bytes32 hashlock;\n        bytes32 invoiceCommitment;\n        uint64 timelock;\n        uint64 settledAt;\n        OrderStatus status;\n        bytes32 zecTxHash;\n        bytes32 receiptRoot;\n    }\n\n    struct BatchOrderInput {\n        bytes32 orderId;\n        address payable recipient;\n        uint128 amount;\n        uint128 maxRelayerFee;\n        bytes32 hashlock;\n        bytes32 invoiceCommitment;\n        uint64 timelock;\n    }\n\n    uint256 private _locked = 1;\n    uint256 public totalOrders;\n    uint256 public totalSettledOrders;\n    uint256 public totalSettledVolumeWei;\n\n    mapping(bytes32 => Order) public orders;\n\n    event OrderCreated(\n        bytes32 indexed orderId,\n        address indexed maker,\n        address indexed recipient,\n        uint256 amount,\n        bytes32 hashlock,\n        bytes32 invoiceCommitment,\n        uint64 timelock,\n        uint256 maxRelayerFee\n    );\n\n    event OrderClaimed(\n        bytes32 indexed orderId,\n        address indexed recipient,\n        address indexed relayer,\n        uint256 netPayout,\n        uint256 relayerFee,\n        bytes32 preimage,\n        bytes32 zecTxHash,\n        bytes32 receiptRoot\n    );\n\n    event OrderRefunded(\n        bytes32 indexed orderId,\n        address indexed maker,\n        uint256 amount\n    );\n\n    error ReentrantCall();\n    error OrderAlreadyExists();\n    error OrderNotOpen();\n    error InvalidRecipient();\n    error InvalidAmount();\n    error InvalidHashlock();\n    error InvalidTimelock();\n    error InvalidRelayerFee();\n    error InvalidPreimage();\n    error InvalidReceiptRoot();\n    error TimelockNotExpired();\n    error UnauthorizedRefund();\n    error BatchValueMismatch();\n    error TransferFailed();\n\n    modifier nonReentrant() {\n        if (_locked != 1) revert ReentrantCall();\n        _locked = 2;\n        _;\n        _locked = 1;\n    }\n\n    /**\n     * @notice Lock native BNB in an atomic SHA-256 HTLC payment order.\n     */\n    function createOrder(\n        bytes32 orderId,\n        address payable recipient,\n        bytes32 hashlock,\n        bytes32 invoiceCommitment,\n        uint64 timelock,\n        uint128 maxRelayerFee\n    ) external payable {\n        _createOrder(\n            orderId,\n            recipient,\n            uint128(msg.value),\n            maxRelayerFee,\n            hashlock,\n            invoiceCommitment,\n            timelock\n        );\n    }\n\n    /**\n     * @notice Lock multiple BNB payment orders atomically (shielded payroll / multi-merchant batch).\n     */\n    function createBatchOrders(BatchOrderInput[] calldata items) external payable {\n        uint256 sum;\n        uint256 len = items.length;\n        if (len == 0) revert InvalidAmount();\n        for (uint256 i = 0; i < len; ) {\n            BatchOrderInput calldata it = items[i];\n            sum += it.amount;\n            _createOrder(\n                it.orderId,\n                it.recipient,\n                it.amount,\n                it.maxRelayerFee,\n                it.hashlock,\n                it.invoiceCommitment,\n                it.timelock\n            );\n            unchecked { ++i; }\n        }\n        if (sum != msg.value) revert BatchValueMismatch();\n    }\n\n    /**\n     * @notice Claim an open order by revealing the 32-byte SHA-256 preimage and anchoring the selective-disclosure receiptRoot.\n     * @dev Callable by anyone (recipient or gasless relayer). Enables 0-nonce fresh BNB wallet payouts.\n     */\n    function claimPayment(\n        bytes32 orderId,\n        bytes32 preimage,\n        bytes32 zecTxHash,\n        bytes32 receiptRoot,\n        uint256 relayerFee\n    ) external nonReentrant {\n        Order storage o = orders[orderId];\n        if (o.status != OrderStatus.OPEN) revert OrderNotOpen();\n        if (sha256(abi.encodePacked(preimage)) != o.hashlock) revert InvalidPreimage();\n        if (receiptRoot == bytes32(0)) revert InvalidReceiptRoot();\n        if (relayerFee > o.maxRelayerFee || relayerFee >= o.amount) revert InvalidRelayerFee();\n\n        uint256 netPayout = uint256(o.amount) - relayerFee;\n        address payable recipient = o.recipient;\n\n        // Effects before interactions\n        o.status = OrderStatus.CLAIMED;\n        o.settledAt = uint64(block.timestamp);\n        o.zecTxHash = zecTxHash;\n        o.receiptRoot = receiptRoot;\n        totalSettledOrders += 1;\n        totalSettledVolumeWei += o.amount;\n\n        emit OrderClaimed(\n            orderId,\n            recipient,\n            msg.sender,\n            netPayout,\n            relayerFee,\n            preimage,\n            zecTxHash,\n            receiptRoot\n        );\n\n        (bool okRecipient, ) = recipient.call{value: netPayout}(\"\");\n        if (!okRecipient) revert TransferFailed();\n\n        if (relayerFee > 0) {\n            (bool okRelayer, ) = payable(msg.sender).call{value: relayerFee}(\"\");\n            if (!okRelayer) revert TransferFailed();\n        }\n    }\n\n    /**\n     * @notice Trustless refund to maker after timelock expiry if the ZEC leg was never settled.\n     */\n    function refundOrder(bytes32 orderId) external nonReentrant {\n        Order storage o = orders[orderId];\n        if (o.status != OrderStatus.OPEN) revert OrderNotOpen();\n        if (block.timestamp < o.timelock) revert TimelockNotExpired();\n        if (msg.sender != o.maker) revert UnauthorizedRefund();\n\n        uint256 amt = o.amount;\n        address payable maker = o.maker;\n        o.status = OrderStatus.REFUNDED;\n\n        emit OrderRefunded(orderId, maker, amt);\n\n        (bool ok, ) = maker.call{value: amt}(\"\");\n        if (!ok) revert TransferFailed();\n    }\n\n    /**\n     * @notice Verify a sorted-pair Keccak256 Merkle inclusion proof against a settled order's anchored receiptRoot.\n     * @dev Enables selective disclosure of individual invoice/receipt fields to merchants or auditors without revealing hidden fields.\n     */\n    function verifyReceiptLeaf(\n        bytes32 orderId,\n        bytes32 leaf,\n        bytes32[] calldata proof\n    ) external view returns (bool) {\n        Order storage o = orders[orderId];\n        if (o.status != OrderStatus.CLAIMED) return false;\n        bytes32 computed = leaf;\n        uint256 len = proof.length;\n        for (uint256 i = 0; i < len; ) {\n            bytes32 sibling = proof[i];\n            if (computed <= sibling) {\n                computed = keccak256(abi.encodePacked(computed, sibling));\n            } else {\n                computed = keccak256(abi.encodePacked(sibling, computed));\n            }\n            unchecked { ++i; }\n        }\n        return computed == o.receiptRoot;\n    }\n\n    function _createOrder(\n        bytes32 orderId,\n        address payable recipient,\n        uint128 amount,\n        uint128 maxRelayerFee,\n        bytes32 hashlock,\n        bytes32 invoiceCommitment,\n        uint64 timelock\n    ) internal {\n        if (orders[orderId].status != OrderStatus.NONE) revert OrderAlreadyExists();\n        if (recipient == address(0)) revert InvalidRecipient();\n        if (amount == 0) revert InvalidAmount();\n        if (hashlock == bytes32(0)) revert InvalidHashlock();\n        if (timelock <= block.timestamp) revert InvalidTimelock();\n        if (maxRelayerFee >= amount) revert InvalidRelayerFee();\n\n        orders[orderId] = Order({\n            maker: payable(msg.sender),\n            recipient: recipient,\n            amount: amount,\n            maxRelayerFee: maxRelayerFee,\n            hashlock: hashlock,\n            invoiceCommitment: invoiceCommitment,\n            timelock: timelock,\n            settledAt: 0,\n            status: OrderStatus.OPEN,\n            zecTxHash: bytes32(0),\n            receiptRoot: bytes32(0)\n        });\n\n        totalOrders += 1;\n\n        emit OrderCreated(\n            orderId,\n            msg.sender,\n            recipient,\n            amount,\n            hashlock,\n            invoiceCommitment,\n            timelock,\n            maxRelayerFee\n        );\n    }\n}\n"
+      }
+    },
+    "settings": {
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "evmVersion": "paris",
+      "outputSelection": {
+        "*": {
+          "*": [
+            "abi",
+            "evm.bytecode",
+            "evm.deployedBytecode",
+            "metadata"
+          ]
+        }
+      }
+    }
+  }
+}
