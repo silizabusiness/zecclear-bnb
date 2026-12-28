@@ -1,5 +1,11 @@
 # ZecClear — Shielded ZEC → BNB Smart Chain Payment & Selective-Disclosure Settlement Rail
 
+![ZecClear](docs/profile/zecclear-banner.png)
+
+![ZecClear live studio](docs/profile/zecclear-screen-1.png)
+
+![ZecClear shielded invoice and ZIP-321 QR](docs/profile/zecclear-screen-2.png)
+
 > **Pay BNB Smart Chain recipients from shielded ZEC — with gasless 0-nonce payouts and on-chain verifiable selective-disclosure receipts.**
 
 Built for the **BNB Privacy Hackathon — Shielded Labs × NoirWallet Track (`Bringing ZEC to BNB Chain`)**.
