@@ -1,3 +1,29 @@
+<p align="center"><img src="media/readme-hero.jpg" alt="ZecClear live studio: shielded ZEC to BNB Smart Chain payments" width="100%"></p>
+
+<p align="center"><strong>Pay BNB Smart Chain recipients from shielded ZEC, with gasless payouts and selective-disclosure receipts an auditor can verify.</strong></p>
+
+<p align="center">
+  <a href="https://silizabusiness.github.io/zecclear-bnb/"><img src="https://img.shields.io/badge/Live_demo-0ea5e9?style=for-the-badge" alt="Live demo"></a>
+  <img src="https://img.shields.io/badge/Video-334155?style=for-the-badge&logo=youtube&logoColor=white" alt="Demo video">
+  <a href="https://testnet.bscscan.com/address/0x10cA8f83168B59E355dc691bBf72bABa97e0ce4e"><img src="https://img.shields.io/badge/Escrow_contract-f0b90b?style=for-the-badge" alt="Escrow contract"></a>
+  <a href="https://repo.sourcify.dev/97/0x10cA8f83168B59E355dc691bBf72bABa97e0ce4e/"><img src="https://img.shields.io/badge/Sourcify-10b981?style=for-the-badge" alt="Sourcify"></a>
+</p>
+
+**Demo video (YouTube):** `VIDEO_URL_PENDING`
+
+### Verify in 30 seconds
+
+| # | Check | Open | What you should see |
+|---|---|---|---|
+| 1 | Live studio | [silizabusiness.github.io/zecclear-bnb](https://silizabusiness.github.io/zecclear-bnb/) | Shielded invoice with ZIP-321 QR, BSC testnet settlement, selective-disclosure receipt and privacy boundary matrix; a labelled sandbox mode works without the Noir Wallet extension |
+| 2 | ZecClearEscrow on BSC Testnet | [0x10cA…ce4e](https://testnet.bscscan.com/address/0x10cA8f83168B59E355dc691bBf72bABa97e0ce4e) | The live HTLC escrow contract (chain 97) |
+| 3 | Deploy transaction | [tx 0x5fa8…07f8](https://testnet.bscscan.com/tx/0x5fa86aa9fb918f1042b6f70fa66307b7c314bd06b14961be5d85bbca574407f8) | The successful deployment of ZecClearEscrow |
+| 4 | Source verification | [Sourcify, chain 97](https://repo.sourcify.dev/97/0x10cA8f83168B59E355dc691bBf72bABa97e0ce4e/) | Verified contract source and metadata; the Sourcify API reports an exact match |
+| 5 | Deployment record | [deployments-bsc-testnet.json](https://github.com/silizabusiness/zecclear-bnb/blob/main/deployments-bsc-testnet.json) | Contract address, deployment transaction and sample order data |
+| 6 | Pitch deck (PDF) | [zecclear-pitch-deck.pdf](https://silizabusiness.github.io/zecclear-bnb/profile/zecclear-pitch-deck.pdf) | The submission deck |
+
+---
+
 # ZecClear — Shielded ZEC → BNB Smart Chain Payment & Selective-Disclosure Settlement Rail
 
 ![ZecClear](docs/profile/zecclear-banner.png)
