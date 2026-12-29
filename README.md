@@ -4,12 +4,12 @@
 
 <p align="center">
   <a href="https://silizabusiness.github.io/zecclear-bnb/"><img src="https://img.shields.io/badge/Live_demo-0ea5e9?style=for-the-badge" alt="Live demo"></a>
-  <img src="https://img.shields.io/badge/Video-334155?style=for-the-badge&logo=youtube&logoColor=white" alt="Demo video">
+  <a href="https://github.com/silizabusiness/zecclear-bnb/releases/download/v1.0.0/zecclear-demo.mp4"><img src="https://img.shields.io/badge/Video-Watch_demo_MP4-e11d48?style=for-the-badge" alt="Demo video"></a>
   <a href="https://testnet.bscscan.com/address/0x10cA8f83168B59E355dc691bBf72bABa97e0ce4e"><img src="https://img.shields.io/badge/Escrow_contract-f0b90b?style=for-the-badge" alt="Escrow contract"></a>
   <a href="https://repo.sourcify.dev/97/0x10cA8f83168B59E355dc691bBf72bABa97e0ce4e/"><img src="https://img.shields.io/badge/Sourcify-10b981?style=for-the-badge" alt="Sourcify"></a>
 </p>
 
-**Demo video (YouTube):** `VIDEO_URL_PENDING`
+**Demo video:** [https://github.com/silizabusiness/zecclear-bnb/releases/download/v1.0.0/zecclear-demo.mp4](https://github.com/silizabusiness/zecclear-bnb/releases/download/v1.0.0/zecclear-demo.mp4)
 
 ### Verify in 30 seconds
 
